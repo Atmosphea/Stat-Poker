@@ -22,7 +22,9 @@ const FINAL = new Set(['no-lobby', 'bad-name', 'lobby-full', 'wrong-state', 'not
 /** @param {string|undefined} server @param {boolean} ws */
 function base(server, ws) {
   const secure = typeof location !== 'undefined' && location.protocol === 'https:';
-  const host = server ?? (typeof location !== 'undefined' ? location.host : 'localhost:8787');
+  // ?server= is a development override only: on the live site it would send a seat token elsewhere
+  const local = typeof location === 'undefined' || [undefined, 'localhost', '127.0.0.1'].includes(location.hostname);
+  const host = (local ? server : undefined) ?? (typeof location !== 'undefined' ? location.host : 'localhost:8787');
   return `${ws ? (secure ? 'wss' : 'ws') : (secure ? 'https' : 'http')}://${host}`;
 }
 const storage = () => { try { return globalThis.localStorage ?? null; } catch { return null; } };
@@ -47,6 +49,7 @@ export function connect(o) {
 
   const open = () => {
     state = 'connecting';
+    let welcomed = false; // this socket, not an earlier one
     ws = new WS(`${base(o.server, true)}/ws/${code}`);
     ws.onopen = () => {
       state = 'open';
@@ -58,19 +61,20 @@ export function connect(o) {
       if (typeof e.data !== 'string') return;
       const ok = store.apply(e.data);
       let msg = null; try { msg = JSON.parse(e.data); } catch { /* store rejected it */ }
-      if (ok && msg?.t === 'welcome') { sawWelcome = true; delay = RECONNECT_MS.min; storage()?.setItem(KEY(code), msg.token); }
+      if (ok && msg?.t === 'welcome') { sawWelcome = welcomed = true; delay = RECONNECT_MS.min; storage()?.setItem(KEY(code), msg.token); }
       if (msg?.t === 'err' && FINAL.has(msg.code) && !sawWelcome) {
         closed = true; ws.close();
         // WP-01 item 1: an older server (or a refusal without the new frame) still ends "Joining…"
         const map = /** @type {Record<string, string>} */ ({ 'no-lobby': 'no-table', 'lobby-full': 'table-full' });
         if (!store.joinError && map[msg.code]) { store.joinError = { code: map[msg.code], msg: msg.msg }; emit('net:error', { ...store.joinError }); }
       }
+      if (msg?.t === 'err' && FINAL.has(msg.code) && sawWelcome && !welcomed) { closed = true; ws.close(); globalThis.location?.reload?.(); }
       if (msg?.t === 'error') { closed = true; state = 'refused'; } // WP-01 item 1: the server closes it (4404)
     };
     ws.onclose = (/** @type {CloseEvent} */ e) => {
       store.connected = false; if (state !== 'refused') state = 'closed';
       emit('net:close', { code: e.code, reason: e.reason || 'closed' });
-      if (e.code === JOIN_CLOSE) { closed = true; state = 'refused'; if (!store.joinError) emit('net:error', { code: e.reason || 'no-table', msg: "That table doesn't exist." }); }
+      if (e.code === JOIN_CLOSE) { closed = true; state = 'refused'; if (sawWelcome && !welcomed) return void globalThis.location?.reload?.(); if (!store.joinError) emit('net:error', { code: e.reason || 'no-table', msg: "That table doesn't exist." }); }
       if (closed || e.code === 1008 || e.code === 4000) return; // done, abusive, or replaced by a newer tab
       timer = setTimeout(open, delay);
       delay = Math.min(RECONNECT_MS.max, delay * 2);

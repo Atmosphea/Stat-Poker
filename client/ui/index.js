@@ -171,11 +171,12 @@ export function startUi(app) {
     if (sn?.state === 'anteUp' && sn.between && showHold) { if (!stepHold) stepHold = /** @type {any} */ (setTimeout(() => { showHold = false; render(); }, UI.showHoldMaxMs)); }
     else if (!(sn?.state === 'anteUp' && sn.between)) { clearTimeout(stepHold); stepHold = 0; }
     const key = decide();
-    if (current?.key === key) { current.inst?.update?.(); }
+    const promoted = key === 'lobby' && !!current && !current.asHost && store.host && store.connected;
+    if (current?.key === key && !promoted) { current.inst?.update?.(); }
     else {
       current?.inst?.destroy?.();
       if (current?.key === 'anteUp') votes.preview(null);
-      current = { key, inst: mount(key) };
+      current = { key, inst: mount(key), asHost: ctx.mode === 'create' || store.host };
       if (!current.inst) emit('b1:view', { view: 'none' });
     }
     // the card exists from your ante-up on

@@ -1244,7 +1244,7 @@ export function start(app) {
   // ── rebuy ───────────────────────────────────────────────────────────────────────────────
   function rebuyCheck() {
     const s = store.snap, m = seatSnap(me());
-    const out = !!s && !!m && m.anted && valueOf(m.towers) + valueOf(m.staged) === 0 && (s.state === 'waiting' || s.state === 'countdown') && !m.sittingOut;
+    const out = !!s && !!m && m.anted && m.bought > 0 && valueOf(m.towers) + valueOf(m.staged) === 0 && (s.state === 'waiting' || s.state === 'countdown' || (s.state === 'anteUp' && s.between)) && !m.sittingOut;
     if (out && !S.rebuy) {
       const row = BUY_INS.find(b => b.id === s.buyIn) ?? BUY_INS[0];
       const label = `Rebuy ${format(row.knuts)}`;

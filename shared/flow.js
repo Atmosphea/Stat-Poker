@@ -165,6 +165,9 @@ export function reduce(state, input, ctx) {
 }
 
 // ── join, leave ────────────────────────────────────────────────────────────────────────────
+/** Nobody can act as host: none yet, or their seat was freed or left behind. @param {any} s */
+function hostless(s) { return s.host === null || !s.seats[s.host] || !!s.seats[s.host].abandoned; }
+
 /** @param {any} w @param {FlowInput} input */
 function onJoin(w, input) {
   const s = w.s;
@@ -175,18 +178,20 @@ function onJoin(w, input) {
     w.put(known, { connected: true, goneAt: null });
     for (const t of ['gone', 'free', 'auto']) w.cancel(`${t}:${known}`);
     w.cancel('idle');
+    if (hostless(s)) { s.host = known; w.ev('hosted', { seat: known }); }
     w.seat = known; w.rejoined = true;
     w.ev('reconnected', { seat: known });
     if (s.state === 'end') return;
     return;
   }
   if (s.state === 'end') return w.fail(ERR.WRONG_STATE, 'The game has ended.');
-  if (s.seats.some((/** @type {any} */ p) => p && p.name.toLowerCase() === name.toLowerCase())) return w.fail(ERR.BAD_NAME, 'That name is taken at this table.');
+  if (s.seats.some((/** @type {any} */ p) => p && !p.abandoned && p.name.toLowerCase() === name.toLowerCase())) return w.fail(ERR.BAD_NAME, 'That name is taken at this table.');
   let free = s.seats.findIndex((/** @type {any} */ p) => !p);
   // pass 3: a late joiner at a full table adds a seat (n grows, up to the maximum); the table re-lays for n+1
   if (free < 0 && s.state !== 'lobby' && s.n < SEATS.max) { s.n++; s.seats = [...s.seats, null]; free = s.n - 1; }
   if (free < 0) return w.fail(ERR.LOBBY_FULL, 'The table is full.');
   s.joinSeq++;
+  const orphaned = hostless(s); // read before the seat is filled: it may be the old host's
   s.seats[free] = newSeat(free, name, input.tokenHash ?? null, s.joinSeq, s.handNo, Math.min(RELEASES.length - 1, Math.floor((w.ctx.random ? w.ctx.random() : Math.random()) * RELEASES.length)), w.now);
   w.cancel('idle');
   w.seat = free;
@@ -199,7 +204,7 @@ function onJoin(w, input) {
     w.timer('anteUp', s.countdown.endsAt);
     w.ev('countdown', { endsAt: s.countdown.endsAt, ms: ROUND2.joinerMinMs, phase: 'anteUp' });
   }
-  if (s.host === null) { s.host = free; w.ev('hosted', { seat: free }); }
+  if (orphaned) { s.host = free; w.ev('hosted', { seat: free }); }
 }
 
 /** @param {any} w @param {number} seat */
@@ -745,7 +750,8 @@ function onPicks(w, seat, msg) {
  */
 function bookBuyIn(w, seat, knuts, why) {
   const s = w.s;
-  if (s.hand?.ledger) { s.hand.ledger = w.engine.ledger.buyIn(s.hand.ledger, seat, knuts, why, s.handNo); s.ledger = s.hand.ledger; }
+  // a new hand object, never an edit in place: the server saves only what changed identity
+  if (s.hand?.ledger) { s.hand = { ...s.hand, ledger: w.engine.ledger.buyIn(s.hand.ledger, seat, knuts, why, s.handNo) }; s.ledger = s.hand.ledger; }
   else s.ledger = w.engine.ledger.buyIn(s.ledger, seat, knuts, why, s.handNo);
 }
 

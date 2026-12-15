@@ -94,7 +94,7 @@ export const LIMITS = Object.freeze({
   /** cursor positions are sent only while moving; WP-02 item 30 raises the cap from 15 to 30 a second (relay ≥ 20 Hz) */
   cursorPerSecond: 30,
   lobbyCreatesPerHour: 10,
-  joinsPerHour: 30,
+  joinsPerHour: 300, // a household shares one address, and every reload or reconnect counts
   /** WP-02 contract: pot touches (item 64), per seat */
   potTouchPerSecond: 15,
   /** WP-02 contract: coin lifts / drops (items 29, 49–51), per seat */

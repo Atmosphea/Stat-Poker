@@ -72,7 +72,7 @@ export function mountLoad(ctx) {
   const drop = h('div', { class: 'sp-drop' }, h('div', {}, h('p', { text: 'Drop your save file here' }), h('div', { class: 'sp-row', style: 'justify-content:center' }, choose, how)));
   p.sheet.append(
     h('p', { text: `Everyone at this table plays ${name}. Load your own save and pick the stats you think you will win at.` }),
-    h('p', { class: 'sp-soft', text: 'The file is read in your browser. It is never uploaded; only the numbers you pick to play with are sent.' }),
+    h('p', { class: 'sp-soft', text: 'The file is read in your browser and never uploaded. The stat numbers read from it are sent to the table.' }),
     ...(ctx.store.snap.hand > 0 ? [h('p', { class: 'sp-late-join', text: 'Load your save to join the next hand. You are not counted in until you have picked your stats.' })] : []),
     timer, drop, input, status, err);
   if (adapter?.status === 'experimental') p.sheet.append(h('p', { class: 'sp-soft', text: 'This reader is experimental and may not understand every save.' }));

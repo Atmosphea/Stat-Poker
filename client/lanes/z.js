@@ -22,11 +22,11 @@ export function start(app) {
   // ── connection lost, reconnecting ─────────────────────────────────────────────────────
   /** @type {HTMLElement|null} */ let lost = null;
   let lostTimer = /** @type {any} */ (null), seated = false;
-  const showLost = () => {
+  const showLost = (title = 'Connection lost', text = 'Reconnecting… your seat is kept for you.') => {
     if (lost || !seated || store.fake) return;
     lost = el('section', 'sp-paper vc-paper-slip z-paper z-lost');
     lost.setAttribute('role', 'status'); lost.setAttribute('aria-live', 'polite');
-    lost.append(el('h2', 'z-title', 'Connection lost'), el('p', 'z-text', 'Reconnecting… your seat is kept for you.'));
+    lost.append(el('h2', 'z-title', title), el('p', 'z-text', text));
     host().append(lost);
     bus.emit('z:lost', { on: true });
   };
@@ -38,9 +38,11 @@ export function start(app) {
   };
   bus.on('net:welcome', () => { seated = true; hideLost(); });
   bus.on('net:close', (/** @type {any} */ d) => {
-    if (!seated || d?.code === 1000 || d?.code === 1008 || d?.code === 4000) return; // left on purpose, refused, or replaced by a newer tab
+    if (seated && d?.code === 1008) return showBroke('the server closed a flooding connection'); // no auto-retry: ask for a reload
+    if (seated && d?.code === 4000) return showLost('Open in another tab', 'Your seat is now open in another tab or window. Reload this one to take it back.');
+    if (!seated || d?.code === 1000) return; // left on purpose
     clearTimeout(lostTimer);
-    lostTimer = setTimeout(showLost, Z.lostAfterMs);
+    lostTimer = setTimeout(() => showLost(), Z.lostAfterMs);
   });
 
   // ── something broke ───────────────────────────────────────────────────────────────────
