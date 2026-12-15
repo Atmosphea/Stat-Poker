@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * WP-05 lane G (the owner's flow rewrite, items 99, 100, 102). Pure: no three.js, no DOM (unit-tested).
+ * WP-05 lane G (the owner’s flow rewrite, items 99, 100, 102). Pure: no three.js, no DOM (unit-tested).
  *
  * Item 99: while your pointer is inside your own stellated section (including the bank mat on its
  * left) your shoulder is FIXED at one point off the bottom of the screen and the arm reaches

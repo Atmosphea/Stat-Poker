@@ -1,10 +1,10 @@
 // @ts-check
 /**
- * `?soundboard` (WP-12 step 9): the owner's mix-pass page. Every file 06 sound grouped by bus, each
+ * `?soundboard` (WP-12 step 9): the owner’s mix-pass page. Every file 06 sound grouped by bus, each
  * with Play, gain (dB) and pitch; continuous sounds get Start/Stop and a speed slider; "play
  * sequence" buttons run the scripted event sequences through the real wiring; Download saves
  * audio-mix.json in exactly the config format (drop it into src/config/ and rebuild).
- * Deferred sounds (the owner's scope cuts) are listed greyed out; their gains can still be set.
+ * Deferred sounds (the owner’s scope cuts) are listed greyed out; their gains can still be set.
  */
 import { engine } from './index.js';
 import { sequences } from './sequences.js';

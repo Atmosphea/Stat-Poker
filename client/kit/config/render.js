@@ -499,7 +499,7 @@ export const textures = {
   board: {
     /** Baked width in px; the height follows the board's aspect. WP-16: 768 (was 1024) for the 27 × 65 cm board, about the same pixel count as before. */
     widthPx: 768,
-    /** Plain bevelled border (the owner's scope cut: no braid). */
+    /** Plain bevelled border (the owner’s scope cut: no braid). */
     borderCm: 1.8, // WP-16: matches layout.board.border
     chamferCm: 0.45,
     roundCm: 0.3,

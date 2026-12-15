@@ -2,7 +2,7 @@
 /**
  * Event → sound (WP-12 step 7). The only file that calls the audio engine for app sounds.
  * Every file 06 sound is wired to its canonical event (src/events.js, DECISIONS point 29), so
- * a sound starts as soon as the feature that emits its event lands. Deferred sounds (the owner's
+ * a sound starts as soon as the feature that emits its event lands. Deferred sounds (the owner’s
  * scope cuts) are wired too; the engine keeps them silent until a recipe or override exists.
  *
  * Pan comes from the object's screen x (−0.6 … 0.6): the event's `pan` or `screenX` if it has

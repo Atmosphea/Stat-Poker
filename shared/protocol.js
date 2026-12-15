@@ -197,7 +197,7 @@ const seatFlags = (v, p) => {
 export const SNAPSHOT = obj({
   code: str(4, 12, /^[A-Z0-9]+$/),
   state: oneOf(STATES),
-  /** round 3: where the table is, in the owner's order (shared/config.js PHASES) */
+  /** round 3: where the table is, in the owner’s order (shared/config.js PHASES) */
   phase: oneOf(PHASES),
   step: nullable(oneOf(HAND_STEPS)),
   hand: int(0, 1e6),

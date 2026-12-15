@@ -1,4 +1,4 @@
-// WP-01 Round 1, lane R1-S: the server side of the owner's play-test feedback (items 12, 16, 18, 20, 21, 26).
+// WP-01 Round 1, lane R1-S: the server side of the owner’s play-test feedback (items 12, 16, 18, 20, 21, 26).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as F from '../../shared/flow.js';

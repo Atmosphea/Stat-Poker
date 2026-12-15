@@ -1,5 +1,5 @@
 {
-  "_about": "Sound mix and recipe values from spec file 06. Gains in dB, times in ms, frequencies in Hz. the owner's mix pass edits gains here (the ?soundboard page downloads a new copy). 'event' is the canonical bus event that triggers the sound (src/events.js); null means a continuous or non-event trigger described in 'trigger'. \"deferred\": true marks a sound the owner cut from this build (DECISIONS, Scope cuts): it stays listed and is silent. An optional \"pitch\" (playback-rate multiplier, default 1) comes from the soundboard.",
+  "_about": "Sound mix and recipe values from spec file 06. Gains in dB, times in ms, frequencies in Hz. the owner’s mix pass edits gains here (the ?soundboard page downloads a new copy). 'event' is the canonical bus event that triggers the sound (src/events.js); null means a continuous or non-event trigger described in 'trigger'. \"deferred\": true marks a sound the owner cut from this build (DECISIONS, Scope cuts): it stays listed and is silent. An optional \"pitch\" (playback-rate multiplier, default 1) comes from the soundboard.",
   "engine": {
     "sounds": 69,
     "takes": 4,
@@ -859,5 +859,5 @@
       "levelNote": "B4 default kept: -38.5 dB RMS, level with countdown.beat and toast.in"
     }
   },
-  "_statPoker": "Lane Z (z-ship.md item 6): the 14 new Stat Poker sounds, levelled against the build's 23 live sounds as played (each take rendered at its mix gain through the real master chain; tests/z/audio.spec.js prints the table, quietest to loudest). These entries override the lanes' defaults in client/audio/recipes/<lane>.js (client/kit/audio/index.js). Measured, not yet heard by a person: the owner's pass on ?soundboard is the final word."
+  "_statPoker": "Lane Z (z-ship.md item 6): the 14 new Stat Poker sounds, levelled against the build's 23 live sounds as played (each take rendered at its mix gain through the real master chain; tests/z/audio.spec.js prints the table, quietest to loudest). These entries override the lanes' defaults in client/audio/recipes/<lane>.js (client/kit/audio/index.js). Measured, not yet heard by a person: the owner’s pass on ?soundboard is the final word."
 }

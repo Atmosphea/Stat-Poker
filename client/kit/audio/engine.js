@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * The audio engine (WP-12 step 1, file 06 "Engine rules"), trimmed by the owner's scope cuts:
+ * The audio engine (WP-12 step 1, file 06 "Engine rules"), trimmed by the owner’s scope cuts:
  * one take per sound, no ambience.
  *
  *   sound → voice gain → panner → bus (mech, coin, gauntlet, magic, paper, ui, ambience)

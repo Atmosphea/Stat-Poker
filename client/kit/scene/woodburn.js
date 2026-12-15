@@ -3,7 +3,7 @@
  * the owner, WP-17 item 20: wood burning. Click and drag on the wood (the desk around the paper and the
  * woodblock's bevelled border, never the paper or a control) burns a drawing into it, with a glowing
  * ember edge that cools. The drawings are saved per viewer in localStorage (try/catch) and drawn
- * again on the next visit; nothing leaves the device (the owner's privacy rule).
+ * again on the next visit; nothing leaves the device (the owner’s privacy rule).
  *
  *   char     a canvas over the desk in world cm (`R.rect`, `R.charPx` px/cm), white = burned;
  *            the desk planks and the woodblock's top sample it by world position and darken

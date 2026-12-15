@@ -36,7 +36,7 @@ export function createPost(renderer, scene, camera) {
   // Bloom composer: the scene with non-bloom objects blacked out.
   const bloomComposer = new EffectComposer(renderer, makeTarget(0));
   bloomComposer.renderToScreen = false;
-  // WP-16A (the owner's flashing): the pre-pass must clear to black. RenderPass with no clear colour
+  // WP-16A (the owner’s flashing): the pre-pass must clear to black. RenderPass with no clear colour
   // clears to whatever colour GL holds from the last pass: the desk's clear colour after a normal
   // frame (the bloom mix then added it to every pixel, a wash), black after a reflection-cube
   // face. The cube draws a face on 6 frames of every 12, so the whole screen flickered at 5 Hz.

@@ -36,7 +36,7 @@ export function highest(reveals) {
 }
 
 /**
- * The showdown (WP-08 item 105, the owner's play-test: "the stat's name appears on the chalice, sparks out to every seat,
+ * The showdown (WP-08 item 105, the owner’s play-test: "the stat's name appears on the chalice, sparks out to every seat,
  * takes a second to calculate, then spits out who has the highest and reveals it. Every player's number for that
  * stat is revealed on their own table section and engraved on their mat so everyone can read it."):
  *

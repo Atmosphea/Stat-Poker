@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * the owner's chalice (WP-02 items 60, 61, 81; lane P). One GLB per seat count, `chalice_<n>p.glb`
+ * the owner’s chalice (WP-02 items 60, 61, 81; lane P). One GLB per seat count, `chalice_<n>p.glb`
  * (assets/build/chalice/, geometry only; the three 1K maps are shared WebP files), nodes
  * `Chalice_Base_<n>P` and one arch per seat `Chalice_<n>P_Arch_<i>` (all arches share one mesh).
  *

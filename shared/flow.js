@@ -185,7 +185,7 @@ function onJoin(w, input) {
     return;
   }
   if (s.state === 'end') return w.fail(ERR.WRONG_STATE, 'The game has ended.');
-  if (s.seats.some((/** @type {any} */ p) => p && !p.abandoned && p.name.toLowerCase() === name.toLowerCase())) return w.fail(ERR.BAD_NAME, 'That name is taken at this table.');
+  if (s.seats.some((/** @type {any} */ p) => p && p.name.toLowerCase() === name.toLowerCase())) return w.fail(ERR.BAD_NAME, 'That name is taken at this table.');
   let free = s.seats.findIndex((/** @type {any} */ p) => !p);
   // pass 3: a late joiner at a full table adds a seat (n grows, up to the maximum); the table re-lays for n+1
   if (free < 0 && s.state !== 'lobby' && s.n < SEATS.max) { s.n++; s.seats = [...s.seats, null]; free = s.n - 1; }
@@ -1234,7 +1234,7 @@ export function publicSnapshot(s, now) {
   };
 }
 /**
- * Round 3: where the table is, in the owner's order (shared/config.js PHASES).
+ * Round 3: where the table is, in the owner’s order (shared/config.js PHASES).
  * @param {FlowState} s @param {number} now @returns {import('./config.js').PHASES[number]}
  */
 export function phaseOf(s, now) {

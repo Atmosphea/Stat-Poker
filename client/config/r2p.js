@@ -1,7 +1,7 @@
 // @ts-check
 /** Lane R2P tunables (WP-02 lane P: the Pot, the camera, the surfaces). Every number says who asked for it. */
 const C = {
-  /** Items 60, 61, 81: the owner's chalice GLBs (assets/build/chalice/, written by tools/process-assets.mjs --chalice). */
+  /** Items 60, 61, 81: the owner’s chalice GLBs (assets/build/chalice/, written by tools/process-assets.mjs --chalice). */
   chalice: {
     /** the GLB is 48.3 units tall (metres); scaled so it stands this tall (cm): its bowl (r 11.8) stays inside the carved ring (r 15) (lane P) */
     heightCm: 34,

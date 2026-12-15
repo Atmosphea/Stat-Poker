@@ -8,7 +8,7 @@
  * Promise that resolves when the motion ends. Every call wakes the render-on-demand loop through
  * `ctx.wake`; running motions keep it awake (fx/animator.js).
  *
- * Parts (assets/pot-map.json; the placeholder in pot/model.js until the owner's GLB arrives):
+ * Parts (assets/pot-map.json; the placeholder in pot/model.js until the owner’s GLB arrives):
  *   doors     one arched door per seat on the door band at that seat's angle (one instanced mesh,
  *             plus an empty `pot:door:<seat>` anchor each); open = swung 80° with its arch lit;
  *             shut 240 ms (bus `pot:door`, B1's clunk)
@@ -139,7 +139,7 @@ export function createPot(ctx) {
   const model = buildPlaceholderPot(metals, potMap);
   root.add(model.root);
   ctx.scene.add(root);
-  // WP-02 items 60, 61, 81 (lane P): the owner's chalice GLB for the seat count; the code-built pot above is the loading fallback
+  // WP-02 items 60, 61, 81 (lane P): the owner’s chalice GLB for the seat count; the code-built pot above is the loading fallback
   const chalice = createChalice({ root, wake: ctx.wake, redraw: ctx.redraw, post: ctx.post });
   /** a door's extra glow while it receives a spark (item 62), × on top of its open / shut glow */
   const doorBoost = new Float32Array(8);
@@ -426,7 +426,7 @@ export function createPot(ctx) {
     STAND_IN,
     root,
     model,
-    /** WP-02 lane P: the owner's chalice (pot/chalice-glb.js) and the Pensieve in its bowl (pot/pensieve.js) */
+    /** WP-02 lane P: the owner’s chalice (pot/chalice-glb.js) and the Pensieve in its bowl (pot/pensieve.js) */
     chalice, pensieve,
     /** item 62: a door's extra glow while it receives (0 = none) @param {number} seat @param {number} k */
     boostDoor(seat, k) { if (seat >= 0 && seat < 8) { doorBoost[seat] = Math.max(0, k); placeDoor(seat); } },

@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * The inkwell's pure rules (lane B4): default colours, cleaning colours from storage or the
- * network, and the owner's drag rule. No DOM, no three.js: unit-tested in unit/b4/.
+ * network, and the owner’s drag rule. No DOM, no three.js: unit-tested in unit/b4/.
  */
 import { GAUNTLET_PIECES, BRIGHTNESS } from '../../shared/config.js';
 import G2 from '../config/r2g.js';
@@ -13,7 +13,7 @@ export const defaultColours = () => Object.fromEntries(GAUNTLET_PIECES.map(p => 
 /**
  * Clean colours from storage or the network: the 14 pieces (always), plus any of the finger
  * segments and arm pieces it carries (WP-02 items 84, 86: optional; a missing one wears its
- * finger's or the vambrace's colour). h in 0–360, b in the owner's range.
+ * finger's or the vambrace's colour). h in 0–360, b in the owner’s range.
  * @param {any} c @returns {Record<string, {h: number, b: number}>}
  */
 export function cleanColours(c) {

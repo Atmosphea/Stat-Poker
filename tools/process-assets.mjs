@@ -5,7 +5,7 @@
  *
  *   node tools/process-assets.mjs            process every texture the game uses, write build/report.json
  *   node tools/process-assets.mjs --check    only measure the seams of what is already in build/
- *   node tools/process-assets.mjs --chalice  only the owner's chalice GLBs (WP-02 lane P, items 60, 61, 81)
+ *   node tools/process-assets.mjs --chalice  only the owner’s chalice GLBs (WP-02 lane P, items 60, 61, 81)
  *
  * The chalice (chalice_glb/chalice_<n>p.glb, n = 2…8, read-only source, ~2.8 MB each): the seven
  * files carry the same three 1K PNG maps (base colour, normal, ORM), so each is rewritten to a
@@ -223,7 +223,7 @@ async function processOne(s) {
   return { id: s.id, albedoEncoding: used, source: s.file, sourcePx: [W0, H0], px: N, gridLines: grid, seamBefore: +before.toFixed(2), seamAfter: +after.toFixed(2), seamEncoded: +encoded.toFixed(2), pass: encoded < SEAM_PASS, files };
 }
 
-// ── the owner's chalice (WP-02 lane P) ─────────────────────────────────────────────────────────
+// ── the owner’s chalice (WP-02 lane P) ─────────────────────────────────────────────────────────
 const CHALICE_SRC = path.join(ROOT, 'chalice_glb');
 const CHALICE_OUT = path.join(OUT, 'chalice');
 /** the maps by the GLB's image names → our files (normal and ORM are data: kept near-lossless) */
@@ -301,7 +301,7 @@ export async function processChalice() {
     const px = spec.px && meta.width && meta.width > spec.px ? [spec.px, spec.px] : [meta.width, meta.height];
     maps[name] = { file: spec.file, px, sourcePx: [meta.width, meta.height], bytes: fs.statSync(path.join(CHALICE_OUT, spec.file)).size };
   }
-  const index = { about: 'the owner's chalice per seat count (geometry only) and its shared maps. Written by tools/process-assets.mjs --chalice; do not edit.', files, maps, sourceBytes: srcBytes };
+  const index = { about: 'the owner’s chalice per seat count (geometry only) and its shared maps. Written by tools/process-assets.mjs --chalice; do not edit.', files, maps, sourceBytes: srcBytes };
   fs.writeFileSync(path.join(CHALICE_OUT, 'index.json'), JSON.stringify(index, null, 2) + '\n');
   for (const [n, f] of Object.entries(files)) console.log(`chalice ${n}p: ${(f.sourceBytes / 1e6).toFixed(2)} MB → ${(f.bytes / 1e6).toFixed(2)} MB`);
   for (const [k, m] of Object.entries(maps)) console.log(`chalice map ${k}: ${m.px.join('×')} → ${m.file} ${(m.bytes / 1e3).toFixed(0)} kB`);

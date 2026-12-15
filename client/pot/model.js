@@ -2,7 +2,7 @@
 /**
  * The Pot's model (the owner, table.md "The Pot"; assets.md "Pot GLB checklist"). Lane A4.
  *
- * Until the owner's GLB arrives (questions/a4.md 1) this builds a placeholder chalice tower shaped after
+ * Until the owner’s GLB arrives (questions/a4.md 1) this builds a placeholder chalice tower shaped after
  * `Chalice.png`, with the same named parts the pot map (assets/pot-map.json) lists: a drum base with
  * brass bands (the door band round it), a stem with an open lattice and a brass spiral inside, a
  * flared bowl with a pour lip, and two rings for the signs. The stem and bowl sit in `pot:spin`,
@@ -137,7 +137,7 @@ export function buildPlaceholderPot(metals, map) {
 }
 
 /**
- * Load the owner's GLB and take its parts by the map's node names (Y up → Z up, scaled to heightCm).
+ * Load the owner’s GLB and take its parts by the map's node names (Y up → Z up, scaled to heightCm).
  * Resolves null when the map has no GLB or the load fails (the placeholder stays).
  * @param {PotMap} map @param {string} url
  */

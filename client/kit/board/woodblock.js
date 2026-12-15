@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * The woodblock (WP-06): oiled walnut slab 28 × 36 × 3 cm, corner radius 0.6 cm, a 0.25 cm
- * bevel with 8 segments. the owner's scope cut: a plain bevelled border, no braided carving.
+ * bevel with 8 segments. the owner’s scope cut: a plain bevelled border, no braided carving.
  *
  *   slab      ExtrudeGeometry; its top face wears the WP-05 board bake (grain, worn edges, slot
  *             occlusion) and the carved heading / divider / side note / inlay channels

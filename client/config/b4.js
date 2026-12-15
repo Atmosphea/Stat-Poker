@@ -1,7 +1,7 @@
 // @ts-check
 // Lane B4's tunable numbers, merged by client/config/index.js as `config.lanes.b4`. Owned by lane B4.
 // Every value gets a comment saying who asked for it (global-rules.md "Config for numbers").
-// Units: cm, ms, degrees. Brightness limits are the owner's (shared/config.js BRIGHTNESS).
+// Units: cm, ms, degrees. Brightness limits are the owner’s (shared/config.js BRIGHTNESS).
 export default {
   tint: {
     /** B4: how far a piece moves toward the chosen hue (0 = never, 1 = fully). Steel stays mostly steel (the owner: "still reads as polished steel"). */
@@ -34,7 +34,7 @@ export default {
     cameraEase: 0.38,
   },
   inkwell: {
-    /** B4: glass body radius and height, the quill's length (cm); the owner's anchor is radius 2 (table.md) */
+    /** B4: glass body radius and height, the quill's length (cm); the owner’s anchor is radius 2 (table.md) */
     r: 1.7, h: 2.6, quillLen: 9,
     /** B4: quill sway on hover: degrees and Hz */
     swayDeg: 7, swayHz: 1.3,

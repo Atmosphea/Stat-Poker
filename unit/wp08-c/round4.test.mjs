@@ -1,4 +1,4 @@
-// WP-08 (round 4, the owner's night play-test) lane C: the round = the pile, every draw has numbers, the 5 s countdown,
+// WP-08 (round 4, the owner’s night play-test) lane C: the round = the pile, every draw has numbers, the 5 s countdown,
 // the stuck ante step (item 115), the draw / winner events, the ribbon's wait line.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

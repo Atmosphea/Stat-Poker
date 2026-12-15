@@ -1,4 +1,4 @@
-// Lane G, WP-05 (the owner's flow rewrite, Addendum 2 items 99–103): the pure parts.
+// Lane G, WP-05 (the owner’s flow rewrite, Addendum 2 items 99–103): the pure parts.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';

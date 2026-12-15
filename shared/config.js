@@ -142,7 +142,7 @@ export const TIMING = Object.freeze({
   roughPeriodMaxMs: 4_000,
 });
 
-// ── WP-01 Round 1 flow (lane R1-S; the owner's play-test feedback, spec/wp-01-feedback.md) ──────
+// ── WP-01 Round 1 flow (lane R1-S; the owner’s play-test feedback, spec/wp-01-feedback.md) ──────
 export const ROUND1 = Object.freeze({
   /** item 18: the ante-up (buy-in) countdown, from the first player who antes; whoever has not anted when it ends sits out and spectates */
   anteUpMs: 20_000,
@@ -262,7 +262,7 @@ export const ROUND2 = Object.freeze({
   joinerMinMs: 6_000,
 });
 
-// ── WP-05 (round 3, the owner's flow rewrite, spec/wp-01-feedback.md Addendum 2), lane C ──────────
+// ── WP-05 (round 3, the owner’s flow rewrite, spec/wp-01-feedback.md Addendum 2), lane C ──────────
 /**
  * Snapshot `phase`, in table order (round 3 contract). 'sheet' = loading a save / picking five; 'anteUp' =
  * the ante step before every hand; 'ready' = waiting for sparks; 'countdown' = the last seconds before the
@@ -305,7 +305,7 @@ export const ROUND3 = Object.freeze({
   bankSlots: Object.freeze({ ref: 24, towerR: 4.05, towers: Object.freeze([[-4.25, 4.8], [4.25, 4.8], [-12.75, 4.8], [12.75, 4.8], [-11.4, 12.95], [11.4, 12.95]].map(p => Object.freeze(p))), counter: Object.freeze({ u: 0, h: 14.7, r: 6.2 }) }),
 });
 
-/** WP-08 (round 4, the owner's night play-test, Addendum 3). */
+/** WP-08 (round 4, the owner’s night play-test, Addendum 3). */
 export const ROUND4 = Object.freeze({
   /** item 108: once every seated, non-sitting-out player has anted, the countdown to the draw is exactly this */
   allInCountdownMs: 5_000,

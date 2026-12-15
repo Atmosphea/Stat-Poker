@@ -1,5 +1,5 @@
 {
-  "about": "the owner's chalice per seat count (geometry only) and its shared maps. Written by tools/process-assets.mjs --chalice; do not edit.",
+  "about": "the owner’s chalice per seat count (geometry only) and its shared maps. Written by tools/process-assets.mjs --chalice; do not edit.",
   "files": {
     "2": {
       "file": "chalice_2p.glb",

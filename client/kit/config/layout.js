@@ -102,7 +102,7 @@ export const woodblock = { x0: -52, x1: -25, y0: -46, y1: 19, thickness: 3 };
 /**
  * WP-06 board, in the board's own centimetres: origin at its bottom-left corner on the paper,
  * x right, y up the page, z up (the top face is at z = 3). See src/board/layout.js.
- * the owner's scope cut: a plain bevelled border, no braided carving.
+ * the owner’s scope cut: a plain bevelled border, no braided carving.
  *
  * the owner, WP-16 (items 7–13): 27 × 65 cm. The left band is wide (its outer part runs off the
  * window) and the slots start inside the window; slots 2.4 cm apart (was 2.0) with taller bars

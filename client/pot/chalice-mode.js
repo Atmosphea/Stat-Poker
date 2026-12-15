@@ -23,7 +23,7 @@
  * inside, the spark is released back to your hand by itself. Esc is a second way out (besides the path).
  * The cue hides while your card is up (I-16).
  *
- * WP-05 item 103 (the owner's flow rewrite): the pointer is remapped, never shown outside the bowl. `mapToBowl`
+ * WP-05 item 103 (the owner’s flow rewrite): the pointer is remapped, never shown outside the bowl. `mapToBowl`
  * (pot/bowl-map.js) integrates your screen-mouse deltas into a point confined to the bowl's opening, slow
  * (one screen of travel ≈ one bowl radius), with a soft wall at the rim. The spark rides that point on the
  * liquid; the dot that shows it fades out once the spark has spun up, and from then on only the liquid shows
@@ -31,7 +31,7 @@
  * cue: Esc, your turn, and a sustained pull down past the NEAR rim (your side). The entry is one blend: the
  * view leans in toward the bowl while the dot glides from where your pointer was into the bowl.
  *
- * WP-08 item 114 (the owner's play-test: "the real mouse is never captured … only the display of the spark is inside
+ * WP-08 item 114 (the owner’s play-test: "the real mouse is never captured … only the display of the spark is inside
  * the chalice"): there is no pointer lock at all. The spark goes in the moment it touches your door. While the real
  * pointer stays inside a region round the chalice on screen (config r2p.mode.region), the spark is DRAWN on the liquid
  * at the bowl point that matches the pointer (pot/bowl-map.js regionToBowl); the system cursor is hidden only over
@@ -39,7 +39,7 @@
  * settings box, a paper) and the spark comes home; a normal cursor shows over every HTML control and every click
  * goes where it lands. Esc, your turn, the ante step and the showdown bring the spark home too.
  *
- * WP-09 items 117, 120, 134 (the owner's round 4 play-test): the spark may go in during the ante step, and going in there IS
+ * WP-09 items 117, 120, 134 (the owner’s round 4 play-test): the spark may go in during the ante step, and going in there IS
  * your Ante up (`ante`), so "both sparks in" starts the hand. Leaving is only a quick downward flick of the pointer over
  * the table (config r2p.mode.flick), Esc, your turn or the showdown: the pointer leaving the region round the chalice,
  * crossing an HTML control or leaving the window never brings the spark home. Outside the region the spark stays in the

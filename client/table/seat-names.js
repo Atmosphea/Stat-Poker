@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * WP-09 item 132 (the owner's round 4 play-test: "your name is displayed on the table for everyone to see"). Every seated
+ * WP-09 item 132 (the owner’s round 4 play-test: "your name is displayed on the table for everyone to see"). Every seated
  * player's name is engraved in gilt into the felt of their own section, just in front of their deboss panel (between
  * the panel and the main mat button), and turned to read upright from this page's view, so every viewer reads every
  * name. One small textured quad per seated player, rebuilt only when a name, the seat count or your seat changes.

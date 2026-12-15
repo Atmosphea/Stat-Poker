@@ -33,11 +33,11 @@ export const POINT_29_EVENTS = [
 /** WP-11 (DECISIONS WP-03 open 8 and WP-11 rows): popup open/close for the unfold engine. */
 export const WP11_EVENTS = ['howto:open', 'howto:close', 'help:close'];
 
-/** WP-16B (the owner's items 14–17): the hand freezing and catching the spark, the leaving burst, the aiming dot. */
+/** WP-16B (the owner’s items 14–17): the hand freezing and catching the spark, the leaving burst, the aiming dot. */
 export const WP16_EVENTS = ['gauntlet:freeze', 'gauntlet:catch', 'spark:burst', 'reticle:spawn',
-  // WP-16C (the owner's item 25): the Details button peeling off the paper and settling back {dir: 'off'|'settle'}
+  // WP-16C (the owner’s item 25): the Details button peeling off the paper and settling back {dir: 'off'|'settle'}
   'details:peel',
-  // WP-16C (the owner's item 28): a column resized {widths} or reset {reset: true}
+  // WP-16C (the owner’s item 28): a column resized {widths} or reset {reset: true}
   'table:columns'];
 
 /** Every name the bus knows. */
