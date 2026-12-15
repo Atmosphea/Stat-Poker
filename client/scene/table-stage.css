@@ -1,0 +1,21 @@
+/*
+ * The table stage's layers (lane F, stage 1), bottom to top inside #desk:
+ *   #scene  the WebGL2 table (mat, background, Pot, installations, gauntlets)
+ *   #float  plain HTML: your card, prompts, the settle-up screen (children take the pointer)
+ *   #fx     2D canvas: the spark, its trail and embers
+ *   #grain  film grain at 4% (overlay blend) and a soft vignette
+ * #desk is the one stacking context; nothing between it and the layers sets isolation, opacity or
+ * filter (they would break the blend modes), as in the Valheim build's scene.css.
+ */
+html, body { margin: 0; height: 100%; background: #0b0806; overflow: hidden; }
+#desk { position: fixed; inset: 0; overflow: hidden; background: #0b0806; }
+#desk > .vc-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#desk > #scene { pointer-events: none; transition: opacity var(--vc-boot-ms, 450ms) ease-out; }
+#desk.vc-booting > #scene { opacity: 0; }
+#desk > #float { pointer-events: none; }
+#desk > #float > * { pointer-events: auto; }
+#desk > #fx { pointer-events: none; }
+#desk > #grain { pointer-events: none; mix-blend-mode: overlay; }
+#grain > .vc-grain-noise, #grain > .vc-grain-vignette { position: absolute; inset: 0; pointer-events: none; }
+#grain > .vc-grain-noise { background-repeat: repeat; image-rendering: pixelated; }
+.sp-no-table { position: fixed; inset: 0; display: grid; place-items: center; color: #e8d9b8; font: 20px/1.4 'IM Fell English', Georgia, serif; text-align: center; padding: 2em; }

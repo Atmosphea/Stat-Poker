@@ -1,0 +1,26 @@
+{
+  "about": "Lane A4. Maps the Pot's parts (assets.md 'Pot GLB checklist') to node names in the model. No GLB in Assetz yet (questions/a4.md 1): glb is null and the names are those of the code-built placeholder in client/pot/model.js, which has the same parts. When the GLB arrives: set glb to its path under assets/source/ and write each real node name here; a part set to null falls back as the checklist says.",
+  "glb": null,
+  "scale": 1,
+  "upAxis": "y",
+  "heightCm": 30,
+  "nodes": {
+    "base": "pot:base",
+    "doorBand": "pot:doorBand",
+    "stem": "pot:stem",
+    "lattice": "pot:lattice",
+    "bowl": "pot:bowl",
+    "spin": "pot:spin",
+    "pourLip": "pot:pourLip",
+    "signs": ["pot:sign:0", "pot:sign:1"],
+    "chains": ["pot:chain:0", "pot:chain:1"],
+    "spiral": "pot:spiral",
+    "timer": "pot:timer"
+  },
+  "doorBand": { "radiusCm": 8.6, "zCm": 2.6, "heightCm": 4.4 },
+  "stem": { "z0Cm": 7.5, "z1Cm": 18.5, "radiusCm": 2.3 },
+  "bowl": { "centre": [0, 0, 24.2], "radiusCm": 8.2, "innerRadiusCm": 7.4, "depthCm": 4.6, "rimZCm": 26.6 },
+  "pourLip": { "point": [10.4, 0, 26.4], "angleDeg": 0 },
+  "timerAboveBowlCm": 6,
+  "spiral": { "turns": 3, "points": 32, "radiusCm": 1.35 }
+}

@@ -1,0 +1,3 @@
+# Enshrouded adapter (experimental, reads no stats yet)
+`characterN.ksd` is a container of zstd blocks. The adapter finds each zstd frame by its magic bytes, inflates it with `fzstd` and checks sizes (exercised by a synthetic container). It then stops with a plain message: **no stat layout inside the inflated blocks could be confirmed** from public format notes or a real file, so none is claimed (level, XP, skill ranks and inventory counts are all left out).
+- To finish it, a real `.ksd` is needed (see `questions/a3.md`). The container's own header and block checksums are likewise unverified, so frames are located by scanning, not by header offsets.

@@ -1,0 +1,12 @@
+{
+  "lox": {
+    "albedo": "lox-albedo.webp",
+    "normal": "lox-normal.derived.webp",
+    "rough": "lox-rough.derived.webp"
+  },
+  "marble": {
+    "albedo": "marble-albedo.webp",
+    "normal": "marble-normal.derived.webp",
+    "rough": "marble-rough.derived.webp"
+  }
+}

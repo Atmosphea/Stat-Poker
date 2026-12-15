@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stat Poker</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Bet on your own game stats around a star-shaped table.">
+  <!-- WP-09 item 116: the loading screen, baked into the page so it shows at once (no lag). Black; a spark rides a
+       slider left to right, throwing sparks; client/ui/boot.js moves it as the real preloading (scripts, textures,
+       shaders and the first frame, fonts, sounds) completes, then the darkness burns away and the menus deal in. -->
+  <style>
+    #sp-boot { position: fixed; inset: 0; z-index: 2147483000; background: #000; pointer-events: none; }
+    #sp-boot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #sp-boot .sp-boot-word { position: absolute; left: 50%; top: calc(50% - 64px); transform: translateX(-50%); font: 600 15px/1 Georgia, serif; letter-spacing: .32em; text-transform: uppercase; color: #8a6a3a; opacity: .75; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div id="sp-boot" aria-hidden="true"><canvas></canvas><div class="sp-boot-word">Stat Poker</div></div>
+  <script>
+  (function () {
+    // WP-09 item 116: the boot screen's own small loop (setInterval: the app's clock does not exist yet; it stops when
+    // the screen is gone). Progress only ever moves forward; `to(k)` sets where the real loading has got to.
+    document.documentElement.classList.add('sp-booting'); // the menus wait for the burn, then deal in
+    var root = document.getElementById('sp-boot'), cv = root.querySelector('canvas'), g = cv.getContext('2d');
+    var target = 0.02, shown = 0, parts = [], seed = 7, done = false, burn = -1, finished = false, W = 0, H = 0, dpr = 1;
+    var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    function size() { dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; }
+    size(); addEventListener('resize', size);
+    var api = window.__spBoot = {
+      to: function (k) { if (k > target) target = Math.min(1, k); },
+      done: function () { api.to(1); done = true; },
+      get shown() { return shown; }, get target() { return target; }, get finished() { return finished; }
+    };
+    // scripts and files arriving: the first stretch (to 0.3), counted as they really finish
+    var n = 0;
+    try { new PerformanceObserver(function (l) { n += l.getEntries().length; api.to(0.04 + 0.26 * (1 - Math.exp(-n / 14))); }).observe({ type: 'resource', buffered: true }); } catch (e) { /* old browser: the later stages still move it */ }
+    setTimeout(function () { api.done(); }, 30000); // never stuck: the page finishes on its own if a script failed
+    var last = performance.now();
+    var timer = setInterval(function () {
+      var now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+      var x0 = W * 0.3, x1 = W * 0.7, y = H * 0.5;
+      shown += (target - shown) * Math.min(1, dt * (done ? 5 : 3));
+      if (done && target - shown < 0.004) shown = 1;
+      var sx = x0 + (x1 - x0) * shown;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.globalCompositeOperation = 'source-over';
+      g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+      // the slider: a dark track, the lit part behind the spark
+      g.lineCap = 'round'; g.lineWidth = 3; g.strokeStyle = '#2a1d10'; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke();
+      var gr = g.createLinearGradient(x0, 0, sx, 0); gr.addColorStop(0, '#5a3510'); gr.addColorStop(1, '#ffb347');
+      g.strokeStyle = gr; g.beginPath(); g.moveTo(x0, y); g.lineTo(Math.max(x0 + 0.1, sx), y); g.stroke();
+      // the spark throws sparks as it rides (more when it moves)
+      if (burn < 0) for (var i = 0; i < 3 + (target - shown) * 60; i++) parts.push({ x: sx, y: y, vx: -40 - rnd() * 120, vy: -60 + (rnd() - 0.6) * 160, life: 0.5 + rnd() * 0.7, age: 0, r: 0.6 + rnd() * 1.6 });
+      g.globalCompositeOperation = 'lighter';
+      parts = parts.filter(function (p) { p.age += dt; return p.age < p.life; });
+      for (var j = 0; j < parts.length; j++) {
+        var p = parts[j]; p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        var k = 1 - p.age / p.life; g.fillStyle = 'rgba(255,' + (150 + 90 * k | 0) + ',' + (60 * k | 0) + ',' + (0.9 * k).toFixed(3) + ')';
+        g.beginPath(); g.arc(p.x, p.y, p.r * (0.5 + k), 0, 6.283); g.fill();
+      }
+      if (burn < 0) {
+        var gl = g.createRadialGradient(sx, y, 0, sx, y, 26); gl.addColorStop(0, 'rgba(255,240,200,1)'); gl.addColorStop(0.25, 'rgba(255,170,60,.85)'); gl.addColorStop(1, 'rgba(255,120,20,0)');
+        g.fillStyle = gl; g.beginPath(); g.arc(sx, y, 26, 0, 6.283); g.fill();
+      }
+      // the end: the darkness burns away from the slider's end, a ragged ember edge, like the paper burn
+      if (shown >= 1 && burn < 0) { burn = 0; root.querySelector('.sp-boot-word').style.opacity = '0'; root.style.background = 'transparent'; }
+      if (burn >= 0) {
+        burn += dt / 1.4;
+        var R = Math.hypot(W, H) * burn * (0.35 + 0.65 * burn);
+        g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; // opaque: it cuts the hole fully
+        g.beginPath();
+        for (var a = 0; a <= 96; a++) { var t = a / 96 * 6.283, rr = R * (1 + 0.11 * Math.sin(t * 5 + burn * 9) + 0.07 * Math.sin(t * 11 - burn * 14) + 0.04 * Math.sin(t * 23 + burn * 21)); if (a) g.lineTo(x1 + Math.cos(t) * rr, y + Math.sin(t) * rr); else g.moveTo(x1 + Math.cos(t) * rr, y + Math.sin(t) * rr); }
+        g.fill();
+        g.globalCompositeOperation = 'source-atop';
+        g.lineWidth = 7; g.strokeStyle = 'rgba(255,140,40,.9)'; g.stroke();
+        g.lineWidth = 2.5; g.strokeStyle = 'rgba(255,235,170,.95)'; g.stroke();
+        if (burn >= 1) { clearInterval(timer); removeEventListener('resize', size); root.remove(); finished = true; document.documentElement.classList.remove('sp-booting'); document.dispatchEvent(new Event('sp-boot-done')); }
+      }
+    }, 16);
+  })();
+  </script>
+  <div id="sp-live" class="sp-visually-hidden" aria-live="polite" aria-atomic="false"></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

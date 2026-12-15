@@ -1,0 +1,11 @@
+node_modules/
+tests/node_modules/
+client/dist/
+fixtures/private/
+.browser-lock/
+.wrangler/
+tests/test-results/
+tests/screenshots/
+*.log
+.DS_Store
+.dev.vars

@@ -1,0 +1,79 @@
+{
+  "about": "the owner's chalice per seat count (geometry only) and its shared maps. Written by tools/process-assets.mjs --chalice; do not edit.",
+  "files": {
+    "2": {
+      "file": "chalice_2p.glb",
+      "bytes": 705820,
+      "sourceBytes": 2862784
+    },
+    "3": {
+      "file": "chalice_3p.glb",
+      "bytes": 705912,
+      "sourceBytes": 2862876
+    },
+    "4": {
+      "file": "chalice_4p.glb",
+      "bytes": 705940,
+      "sourceBytes": 2862904
+    },
+    "5": {
+      "file": "chalice_5p.glb",
+      "bytes": 670364,
+      "sourceBytes": 2827328
+    },
+    "6": {
+      "file": "chalice_6p.glb",
+      "bytes": 706196,
+      "sourceBytes": 2863160
+    },
+    "7": {
+      "file": "chalice_7p.glb",
+      "bytes": 742044,
+      "sourceBytes": 2899008
+    },
+    "8": {
+      "file": "chalice_8p.glb",
+      "bytes": 634832,
+      "sourceBytes": 2791800
+    }
+  },
+  "maps": {
+    "Chalice_Normal_1K": {
+      "file": "normal.webp",
+      "px": [
+        512,
+        512
+      ],
+      "sourcePx": [
+        1024,
+        1024
+      ],
+      "bytes": 93794
+    },
+    "Chalice_BaseColor_1K": {
+      "file": "basecolor.webp",
+      "px": [
+        1024,
+        1024
+      ],
+      "sourcePx": [
+        1024,
+        1024
+      ],
+      "bytes": 118594
+    },
+    "Chalice_ORM_1K": {
+      "file": "orm.webp",
+      "px": [
+        512,
+        512
+      ],
+      "sourcePx": [
+        1024,
+        1024
+      ],
+      "bytes": 43258
+    }
+  },
+  "sourceBytes": 19969860
+}

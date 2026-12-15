@@ -1,0 +1,105 @@
+/* Lane B3: the whiteboard replay and the settle-up screen (b3-show.md items 8–9; money.md). */
+
+/* ── the replay: a whiteboard over the table ─────────────────────────────────────────── */
+.b3-board {
+  position: fixed; inset: 4vh 4vw; z-index: 60; pointer-events: auto;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.65), transparent 60%),
+    linear-gradient(170deg, #f6f5f0, #e9e8e1);
+  border: 10px solid #b9bcc2; border-radius: 6px;
+  box-shadow: 0 18px 60px rgba(0,0,0,0.55), inset 0 0 40px rgba(0,0,0,0.05);
+  display: grid; grid-template-rows: auto 1fr auto; padding: 18px 28px 22px;
+  transform: translateY(-110%); transition: transform var(--b3-slide-ms, 600ms) cubic-bezier(.2,.8,.2,1);
+  font-family: 'IM Fell English', Georgia, serif; color: #222;
+}
+.b3-board.b3-in { transform: translateY(0); }
+.b3-board-title { margin: 0; font: 400 30px 'Grenze Gotisch', Georgia, serif; color: #1d3f8f; }
+.b3-board-svg { width: 100%; height: 100%; min-height: 0; }
+.b3-name { font: 400 28px 'IM Fell English SC', 'IM Fell English', Georgia, serif; fill: #222; }
+.b3-caption { margin: 4px 0 0; font-size: 26px; text-align: center; min-height: 1.3em; color: #1d3f8f; }
+.b3-skip { position: absolute; right: 22px; bottom: 18px; }
+
+/* ── the settle-up slab ──────────────────────────────────────────────────────────────── */
+.b3-settle {
+  position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; overflow: auto;
+  background: rgba(10, 6, 2, 0.55); pointer-events: auto;
+}
+.b3-slab {
+  width: min(1180px, 94vw); min-height: 88vh; margin: 3vh 0; padding: 28px 48px 24px; box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255,250,235,0.7), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(120,80,30,0.18), transparent 60%),
+    linear-gradient(160deg, var(--sp-paper, #f1e6cd), var(--sp-paper2, #e6d6b3));
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6), inset 0 0 60px rgba(90,60,20,0.25);
+  border-radius: 4px; color: var(--sp-ink, #2a1f14); font-family: 'IM Fell English', Georgia, serif;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.b3-title { margin: 0; text-align: center; font: 400 clamp(48px, 7vw, 92px)/1 'Grenze Gotisch', Georgia, serif; letter-spacing: 0.01em; }
+.b3-flourish { text-align: center; font-size: 34px; color: var(--sp-rule, #8a7348); line-height: 1; }
+.b3-tabs { display: flex; gap: 6px; justify-content: center; border-bottom: 2px solid var(--sp-rule, #8a7348); }
+.b3-tab {
+  font: 400 22px 'IM Fell English SC', 'IM Fell English', Georgia, serif; color: var(--sp-ink-soft, #54432f);
+  background: linear-gradient(180deg, #eadbb9, #d9c59c); border: 1px solid var(--sp-rule, #8a7348); border-bottom: none;
+  border-radius: 8px 8px 0 0; padding: 8px 22px 6px; cursor: pointer; transform: translateY(2px);
+}
+.b3-tab.b3-open { background: linear-gradient(180deg, #f7eed8, var(--sp-paper, #f1e6cd)); color: var(--sp-ink, #2a1f14); transform: translateY(2px) scale(1.04); }
+.b3-tab:focus-visible, .b3-copy:focus-visible, .b3-copy-all:focus-visible { outline: 3px solid #b8121b; outline-offset: 2px; }
+.b3-lines { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.b3-line { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.b3-stamp {
+  font: 700 clamp(30px, 4.4vw, 60px)/1.05 'IM Fell English SC', 'IM Fell English', Georgia, serif; color: #b8121b;
+  letter-spacing: 0.02em; text-shadow: 0 0 1px rgba(184,18,27,0.6);
+  /* the kit's big stamp: falls 160 ms from scale 1.12 with a 2° tilt, settles 120 ms, ink bleeds */
+  animation: b3-stamp 280ms cubic-bezier(.3,1.4,.5,1) both; animation-delay: var(--b3-delay, 0ms);
+  mix-blend-mode: multiply;
+}
+.b3-none { font-size: 30px; color: var(--sp-ink-soft, #54432f); }
+@keyframes b3-stamp {
+  0% { opacity: 0; transform: scale(1.12) rotate(-2deg); filter: blur(1.2px); }
+  57% { opacity: 1; transform: scale(0.99) rotate(0.6deg); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1) rotate(0); text-shadow: 0 0 1.5px rgba(184,18,27,0.5); }
+}
+.b3-copy { font: 400 18px 'IM Fell English', Georgia, serif; padding: 6px 14px; border: 1px solid var(--sp-rule, #8a7348); background: rgba(255,255,255,0.35); border-radius: 4px; cursor: pointer; white-space: nowrap; }
+.b3-results { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--sp-rule, #8a7348); }
+.b3-result { display: flex; flex-direction: column; align-items: center; }
+.b3-result-name { font: 400 24px 'IM Fell English SC', 'IM Fell English', Georgia, serif; }
+.b3-result-figure { font: 700 clamp(40px, 5.2vw, 72px)/1 'IM Fell English', Georgia, serif; }
+.b3-up .b3-result-figure { color: #1f7a2e; }
+.b3-down .b3-result-figure { color: #b8121b; }
+.b3-even .b3-result-figure { color: var(--sp-ink-soft, #54432f); }
+.b3-actions { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: auto; }
+.b3-note { flex-basis: 100%; text-align: center; margin: 0; font-size: 16px; color: var(--sp-ink-soft, #54432f); }
+.b3-footer { margin: 0; text-align: center; font-style: italic; font-size: 18px; color: var(--sp-ink-soft, #54432f); }
+
+/* Seek mode: the drawn stat on your card glows while it is shown to you */
+.sp-card-row.b3-seek-glow { box-shadow: 0 0 0 2px rgba(255,190,90,0.8), 0 0 18px rgba(255,170,60,0.55); border-radius: 3px; }
+
+/* the host's Force hold on the Cash out bar */
+.b3-force {
+  position: fixed; right: 18px; bottom: 18px; z-index: 40; pointer-events: auto;
+  font: 400 20px 'IM Fell English SC', 'IM Fell English', Georgia, serif; color: #f6e7c4;
+  background: linear-gradient(90deg, #c9a03c var(--b3-fill, 0%), #3b2414 var(--b3-fill, 0%));
+  border: 2px solid #c9a03c; border-radius: 6px; padding: 8px 16px; cursor: pointer; user-select: none;
+}
+.b3-force:focus-visible { outline: 3px solid #ffcf7a; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .b3-board { transition: none; }
+  .b3-stamp { animation: none; }
+}
+
+/* the slab's and the board's buttons (B1's paper buttons, sized up for the slab) */
+.b3-actions button, .b3-skip, .b3-copy {
+  font: 400 20px 'IM Fell English', Georgia, serif; cursor: pointer; padding: 10px 22px; border-radius: 3px;
+  border: 1px solid var(--sp-rule, #8a7348); background: #fbf5e6; color: var(--sp-ink, #2a1f14);
+}
+.b3-copy { font-size: 17px; padding: 6px 14px; background: rgba(251,245,230,0.7); }
+.b3-actions .b3-copy-all { background: #4a2a0c; color: #fdf3da; border-color: #2a1606; font-weight: 700; }
+.b3-actions button:hover, .b3-skip:hover, .b3-copy:hover { border-color: #b8121b; }
+.b3-skip:focus-visible, .b3-actions button:focus-visible { outline: 3px solid #b8121b; outline-offset: 2px; }
+
+/* WP-02 wave 2b row 11: the kit's stamp frame round stamps and the title rule */
+.b3-framed { position: relative; display: inline-block; color: inherit; }
+.b3-framed > svg.stamp-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+div.b3-flourish.b3-framed { display: block; color: #8c6a2a; }
+span.b3-stamp.b3-framed { padding: .15em .6em; }

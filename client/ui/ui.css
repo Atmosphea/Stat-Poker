@@ -1,0 +1,355 @@
+/* Lane B1: every paper prompt, the stat sheet, your card, the how-to modal and the tour's targets.
+   Built on the kit's paper slip look (kit/tutorial/tutorial.css .vc-paper-slip). */
+@import '../kit/tutorial/tutorial.css';
+
+.sp-visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+:root {
+  --sp-paper: #f1e6cd; --sp-paper2: #e6d6b3; --sp-ink: #2a1f14; --sp-ink-soft: #54432f; --sp-rule: #8a7348;
+  --sp-accent: #6b3d0c; --sp-green: #2f6b2a; --sp-gold: #b8862b;
+}
+
+.sp-layer { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 5; padding: 16px; box-sizing: border-box; }
+.sp-layer > * { pointer-events: auto; }
+
+.sp-paper {
+  position: relative; box-sizing: border-box; width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto;
+  padding: 24px 28px 20px; color: var(--sp-ink); font: 17px/1.45 'IM Fell English', Georgia, serif;
+  background:
+    radial-gradient(ellipse at 20% 10%, #fff6 0, #fff0 55%),
+    repeating-linear-gradient(97deg, #0000 0 3px, #8a734810 3px 4px),
+    linear-gradient(160deg, var(--sp-paper), var(--sp-paper2));
+  border: 1px solid var(--sp-rule); border-radius: 3px;
+  box-shadow: 0 1px 0 #fff8 inset, 0 18px 46px #000b, 0 3px 8px #0007;
+  animation: sp-paper-in 260ms ease-out both;
+}
+.sp-paper.sp-wide { width: min(720px, 100%); }
+.sp-paper.sp-sheet { width: min(980px, 100%); height: calc(100vh - 32px); display: flex; flex-direction: column; }
+@keyframes sp-paper-in { from { opacity: 0; transform: translateY(14px) rotate(-.4deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sp-paper { animation: none; } }
+
+.sp-paper h1, .sp-paper h2 { font-family: 'Grenze Gotisch', 'IM Fell English', Georgia, serif; margin: 0 0 8px; line-height: 1.1; color: var(--sp-ink); }
+.sp-paper h1 { font-size: 42px; letter-spacing: .5px; } .sp-paper h2 { font-size: 28px; }
+.sp-paper p { margin: 0 0 12px; } .sp-paper .sp-soft { color: var(--sp-ink-soft); font-size: 15px; }
+.sp-paper a { color: var(--sp-accent); }
+.sp-paper :focus-visible { outline: 3px solid var(--sp-gold); outline-offset: 2px; }
+
+.sp-field { display: block; margin: 0 0 14px; }
+.sp-field > .sp-label, .sp-fieldset > legend { display: block; font: 700 13px/1.2 'IM Fell English SC', 'IM Fell English', Georgia, serif; letter-spacing: 1.2px; text-transform: uppercase; color: var(--sp-ink-soft); margin: 0 0 5px; padding: 0; }
+.sp-fieldset { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
+.sp-paper input[type=text], .sp-paper select, .sp-paper input[type=search] {
+  width: 100%; box-sizing: border-box; padding: 9px 11px; font: 18px 'IM Fell English', Georgia, serif; color: var(--sp-ink);
+  background: #fffaf0; border: 1px solid var(--sp-rule); border-radius: 3px;
+}
+.sp-paper button { font: 17px 'IM Fell English', Georgia, serif; cursor: pointer; padding: 9px 16px; border-radius: 3px; border: 1px solid var(--sp-rule); background: #fbf5e6; color: var(--sp-ink); }
+.sp-paper button:hover:not(:disabled) { border-color: var(--sp-accent); }
+.sp-paper button.primary { background: #4a2a0c; color: #fdf3da; border-color: #2a1606; font-weight: 700; }
+.sp-paper button.primary:hover:not(:disabled) { background: #5d3510; }
+.sp-paper button:disabled { opacity: .55; cursor: not-allowed; }
+.sp-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.sp-row.sp-end { justify-content: flex-end; margin-top: 14px; }
+.sp-error { color: #8a1c10; font-weight: 700; min-height: 1.4em; margin: 6px 0 0; }
+.sp-error:empty { min-height: 0; margin: 0; }
+
+.sp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sp-chip { position: relative; }
+.sp-chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.sp-chip span { color: var(--sp-ink); display: block; padding: 7px 12px; border: 1px solid var(--sp-rule); border-radius: 3px; background: #fbf5e6; font-size: 16px; }
+.sp-chip input:checked + span { background: #4a2a0c; color: #fdf3da; border-color: #2a1606; }
+.sp-chip input:focus-visible + span { outline: 3px solid var(--sp-gold); outline-offset: 2px; }
+.sp-chip small { display: block; font-size: 13px; color: inherit; }
+
+.sp-hue { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; border-radius: 4px; border: 1px solid var(--sp-rule); padding: 0;
+  background: linear-gradient(90deg, hsl(0 70% 38%), hsl(60 70% 38%), hsl(120 70% 30%), hsl(180 70% 32%), hsl(240 70% 42%), hsl(300 70% 36%), hsl(360 70% 38%)); }
+.sp-hue::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 30px; border-radius: 3px; background: #fdf3da; border: 2px solid #2a1606; }
+.sp-hue::-moz-range-thumb { width: 10px; height: 28px; border-radius: 3px; background: #fdf3da; border: 2px solid #2a1606; }
+
+.sp-code { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 4px 0 14px; padding: 10px 12px; background: #fffaf0; border: 1px dashed var(--sp-rule); border-radius: 3px; }
+.sp-code b { font: 700 30px 'Grenze Gotisch', Georgia, serif; letter-spacing: 6px; }
+.sp-seats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.sp-seats li { padding: 3px 10px; border: 1px solid var(--sp-rule); border-radius: 12px; background: #fbf5e6; font-size: 15px; }
+.sp-seats li.sp-empty { opacity: .5; border-style: dashed; }
+
+/* votes: small kit bars (the build's bar look) */
+.sp-vote { margin: 0 0 12px; }
+.sp-bars { display: flex; flex-direction: column; gap: 5px; }
+.sp-bar { position: relative; display: flex; align-items: center; gap: 8px; }
+.sp-bar input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.sp-bar .sp-track { position: relative; flex: 1; height: 26px; border-radius: 13px; background: #3b2a1a; box-shadow: inset 0 2px 5px #000a; overflow: hidden; }
+.sp-bar .sp-knob { position: absolute; left: 3px; top: 3px; bottom: 3px; width: 54px; border-radius: 10px; background: linear-gradient(#d8b878, #9a7a3c); box-shadow: 0 1px 2px #000a; transition: left 160ms ease; }
+.sp-bar .sp-name { position: absolute; z-index: 1; left: 12px; top: 0; bottom: 0; display: flex; align-items: center; font-size: 15px; color: #fdf3da; pointer-events: none; }
+.sp-bar::after { content: attr(data-n); display: block; width: 2em; text-align: right; font-size: 14px; color: var(--sp-ink-soft); }
+.sp-bar input:checked ~ .sp-track { box-shadow: inset 0 2px 5px #000a, 0 0 0 2px var(--sp-gold); }
+.sp-bar input:checked ~ .sp-track .sp-knob { left: calc(100% - 57px); background: linear-gradient(#f0d28c, #b8862b); }
+.sp-bar input:checked ~ .sp-track .sp-name { color: #fdf3da; font-weight: 700; justify-content: flex-start; }
+.sp-bar input:focus-visible ~ .sp-track { outline: 3px solid var(--sp-gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .sp-bar .sp-knob { transition: none; } }
+
+/* load prompt */
+.sp-drop { display: grid; place-items: center; text-align: center; min-height: 120px; margin: 10px 0 12px; padding: 14px; border: 2px dashed var(--sp-rule); border-radius: 4px; background: #fffaf040; }
+.sp-drop.sp-over { border-color: var(--sp-accent); background: #fff3d8; }
+.sp-working { font-style: italic; color: var(--sp-ink-soft); }
+
+/* stat sheet */
+.sp-sheet-head { flex: none; }
+.sp-sheet-head h2 { font-size: 34px; }
+.sp-counter { font: 700 22px 'Grenze Gotisch', Georgia, serif; margin-left: auto; padding: 2px 12px; border: 1px solid var(--sp-rule); border-radius: 14px; background: #fffaf0; }
+.sp-counter.sp-full { background: var(--sp-green); color: #f3fbe9; border-color: #1c4418; }
+.sp-sheet-body { flex: 1; min-height: 0; overflow: auto; margin: 10px -8px 0; padding: 0 8px; }
+.sp-group { border-top: 1px solid var(--sp-rule); }
+.sp-group > summary { cursor: pointer; padding: 9px 4px; font: 700 18px 'IM Fell English SC', 'IM Fell English', Georgia, serif; list-style: none; display: flex; gap: 10px; align-items: baseline; }
+.sp-group > summary::-webkit-details-marker { display: none; }
+.sp-group > summary::before { content: '▸'; display: inline-block; width: 1em; transition: transform 120ms; }
+.sp-group[open] > summary::before { transform: rotate(90deg); }
+.sp-group > summary small { font-weight: 400; color: var(--sp-ink-soft); font-size: 14px; }
+.sp-rows { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 3px 10px; }
+.sp-row-stat { display: flex; width: 100%; box-sizing: border-box; justify-content: space-between; align-items: baseline; gap: 10px; text-align: left; padding: 6px 10px 6px 30px !important; position: relative; background: #fbf5e6; }
+.sp-row-stat .sp-v { font-variant-numeric: tabular-nums; color: var(--sp-ink-soft); white-space: nowrap; }
+.sp-row-stat[aria-pressed="true"] { background: #cfe6b4; border-color: var(--sp-green); }
+.sp-row-stat[aria-pressed="true"]::before { content: '✓'; position: absolute; left: 9px; top: 3px; font: 700 22px 'Grenze Gotisch', Georgia, serif; color: #1c4418; transform: rotate(-8deg); }
+.sp-more { grid-column: 1 / -1; justify-self: start; }
+.sp-sheet.sp-sliding { transition: transform 500ms cubic-bezier(.5, 0, .75, .4), opacity 500ms linear; transform: translateY(70vh) scale(.92); opacity: 0; }
+
+/* your card */
+.sp-card {
+  position: absolute; left: 50%; bottom: 0; z-index: 4; width: min(var(--sp-card-w, 640px), calc(100vw - 24px)); box-sizing: border-box;
+  height: calc(var(--sp-card-h, 46vh)); transform: translate(-50%, calc(100% - var(--sp-peek, 40px)));
+  transition: transform var(--sp-drop-ms, 300ms) ease-in; pointer-events: auto;
+  display: flex; flex-direction: column; color: var(--sp-ink); font: 16px/1.4 'IM Fell English', Georgia, serif;
+  background: repeating-linear-gradient(97deg, #0000 0 3px, #8a734810 3px 4px), linear-gradient(160deg, var(--sp-paper), var(--sp-paper2));
+  border: 1px solid var(--sp-rule); border-bottom: 0; border-radius: 6px 6px 0 0; box-shadow: 0 -8px 26px #000a;
+}
+.sp-card.sp-up { transform: translate(-50%, 0); transition: transform var(--sp-raise-ms, 350ms) ease-out; }
+.sp-card-tab { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: var(--sp-peek, 5vh); min-height: 28px; padding: 0 16px; cursor: pointer; background: none; border: 0; color: inherit; font: 700 18px 'Grenze Gotisch', Georgia, serif; text-align: left; }
+.sp-card-tab small { font: 14px 'IM Fell English', Georgia, serif; color: var(--sp-ink-soft); margin-left: auto; }
+.sp-card-body { flex: 1; min-height: 0; overflow: auto; padding: 0 16px 12px; }
+.sp-card .sp-rows { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.sp-card-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 10px 3px 28px; position: relative; border-radius: 3px; }
+.sp-card-row .sp-v { color: var(--sp-ink-soft); font-variant-numeric: tabular-nums; }
+.sp-card-row.sp-picked::before { content: '✓'; position: absolute; left: 8px; top: 0; font: 700 20px 'Grenze Gotisch', Georgia, serif; color: var(--sp-green); transform: rotate(-8deg); }
+.sp-card-row.sp-drawn { background: #ffe2a655; box-shadow: 0 0 14px #ffb34788; border-bottom: 2px solid #e8892a; }
+/* WP-09 item 136: the drawn stat's row keeps a green outline; on opening the card it flashes green twice */
+.sp-card .sp-card-row.sp-drawn { outline: 3px solid #2f9e4f; outline-offset: -3px; border-bottom-color: transparent; background: #e6f4dc; box-shadow: none; }
+.sp-card .sp-card-row.sp-drawn-flash { animation: sp-drawn-flash 1200ms ease-in-out 1 both; }
+@keyframes sp-drawn-flash { 0%, 50%, 100% { background: #e6f4dc; } 25%, 75% { background: #6fd18a; } }
+@media (prefers-reduced-motion: reduce) { .sp-card .sp-card-row.sp-drawn-flash { animation: none; } }
+.sp-card-group { margin: 10px 0 2px; font: 700 15px 'IM Fell English SC', 'IM Fell English', serif; letter-spacing: 1px; color: var(--sp-ink-soft); }
+.sp-card-picks { margin: 0 0 6px; padding: 0 0 6px; border-bottom: 1px solid var(--sp-rule); }
+
+/* ready / status ribbon */
+.sp-ribbon { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 5; pointer-events: none; padding: 6px 16px; border-radius: 14px; background: #1a0f08cc; color: #f1e6cd; font: 16px 'IM Fell English', Georgia, serif; }
+.sp-ribbon:empty { display: none; }
+/* fix wave 3 item 1: a refused action reads in the ribbon, amber, so it is noticed */
+.sp-ribbon.sp-ribbon-refused { background: #5a2a06f0; color: #fff1c8; box-shadow: 0 0 0 2px #ffb444, 0 0 18px #ff9a2a88; font-weight: 700; animation: sp-refused 600ms ease-out 1; }
+@keyframes sp-refused { 0% { transform: translateX(-50%) scale(1.08); } 30% { transform: translateX(calc(-50% - 6px)); } 60% { transform: translateX(calc(-50% + 6px)); } 100% { transform: translateX(-50%); } }
+.sp-door-proxy { position: fixed; left: 8px; top: 8px; }
+
+/* how-to modal (kit classes .vc-howto-layer / .vc-howto / .vc-tab from tutorial.css) */
+.sp-howto h2 { font-family: 'Grenze Gotisch', Georgia, serif; }
+
+/* tour: invisible targets over 3D things, and the kit's slip look */
+.sp-tour-target { position: absolute; pointer-events: none; z-index: 1; }
+.vc-tour .vc-slip { font-family: 'IM Fell English', Georgia, serif; }
+
+/* the burning sheet (kit/surfaces/burn-away.js builds the layers; the page supplies their look) */
+.vc-burn { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.vc-burn-dim { position: absolute; inset: 0; background: #0000; opacity: 1; }
+.vc-burn-sheet { position: absolute; overflow: visible; transform-origin: 50% 50%; will-change: transform, clip-path; }
+.vc-burn-edge, .vc-burn-ash { position: absolute; left: 0; top: 0; pointer-events: none; }
+.vc-burn-ash { width: 100%; height: 100%; }
+.vc-burn-edge { width: 100%; height: 100%; }
+.vc-unfold-face { position: absolute; inset: 0; overflow: hidden; }
+.vc-face-copy { pointer-events: none; }
+
+.sp-no-table .sp-paper { color: var(--sp-ink); }
+
+/* the lobby sits to the left so the mat stays visible: the velvet hue is previewed on it live */
+.sp-layer[data-view="lobby"] { place-items: center start; padding-left: 28px; }
+.sp-layer[data-view="lobby"] .sp-paper { width: min(500px, 100%); }
+
+
+/* WP-01 R1-U: card header, filters, picks */
+.sp-card-head { flex: none; display: flex; align-items: center; gap: 8px; padding-right: 12px; }
+.sp-card-toggle, .sp-card-filter { font: 15px 'IM Fell English', Georgia, serif; cursor: pointer; padding: 3px 10px; border-radius: 12px; border: 1px solid var(--sp-rule); background: #fbf5e6; color: var(--sp-ink); }
+.sp-card-toggle[aria-pressed="true"], .sp-card-filter[aria-pressed="true"] { background: #cfe6b4; border-color: var(--sp-green); }
+.sp-card-toggle:disabled { opacity: .55; }
+.sp-card-filters { flex: none; display: flex; gap: 6px; padding: 0 16px 6px; flex-wrap: wrap; }
+.sp-card-note { flex: none; margin: 0 16px; min-height: 0; font-size: 14px; }
+.sp-card-note:empty { display: none; }
+.sp-card-row { cursor: pointer; user-select: none; border: 2px solid transparent; }
+.sp-card-row.sp-picked { background: #cfe6b4; border-color: transparent; }
+.sp-card-row.sp-was { border-color: var(--sp-green); }
+.sp-card-row.sp-flicker { background: #ffe2a688; }
+.sp-card-row.sp-land { animation: sp-land 260ms ease-out; }
+@keyframes sp-land { 0% { transform: scale(1.06); box-shadow: 0 0 18px #6fbf5acc; } 100% { transform: scale(1); box-shadow: none; } }
+.sp-card-section { margin-bottom: 4px; }
+.sp-card-section { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 10px; }
+.sp-card-section > .sp-card-group { grid-column: 1 / -1; }
+
+/* WP-01 R1-U item 2: the black dot cursor with a short trail, on every menu, onboarding and pop-up screen */
+/* WP-08 item 114: the real pointer shows normally over every menu and paper (the WP-01 black-dot cursor is retired) */
+.sp-cursor { position: fixed; left: 0; top: 0; z-index: 2147483000; pointer-events: none; opacity: 0; transition: opacity 120ms; }
+.sp-cursor.sp-on { opacity: 1; }
+.sp-cursor i { position: absolute; left: 0; top: 0; border-radius: 50%; background: #000; will-change: transform; }
+.sp-cursor i.sp-dot { box-shadow: 0 0 var(--sp-glow, 10px) rgba(0, 0, 0, var(--sp-glow-a, .35)); }
+
+/* WP-01 R1-U items 23, 24, 26, 27: the settings dock (bars above, wheel below) */
+.sp-dock { position: absolute; right: 14px; bottom: 14px; z-index: 7; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; transform-origin: 100% 100%; transition: transform 220ms ease-out; font: 16px 'IM Fell English', Georgia, serif; color: #f1e6cd; }
+#desk > #float > .sp-dock, .sp-dock { pointer-events: none; } /* beats `#desk > #float > *` */
+.sp-dock-bars, .sp-dock-strip > * { pointer-events: auto; } /* WP-04 C6: only what you can see takes the pointer; the empty box around it no longer blocks the card band */
+.sp-dock.sp-big { transform: scale(var(--sp-grow, 1.3)); }
+.sp-dock.sp-shake { animation: sp-shake var(--sp-shake-ms, 380ms) ease-out; }
+@keyframes sp-shake { 0%,100% { translate: 0 0; } 20% { translate: calc(var(--sp-shake-px, 4px) * -1) 1px; } 40% { translate: var(--sp-shake-px, 4px) -1px; } 60% { translate: calc(var(--sp-shake-px, 4px) * -.6) 0; } 80% { translate: calc(var(--sp-shake-px, 4px) * .6) 0; } }
+.sp-dock-bars { display: grid; gap: 4px; padding: 8px 10px; background: #1a0f08d9; border-radius: 8px; border: 1px solid #5a3b1c; }
+.sp-switch { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: none; border: 0; color: inherit; font: inherit; padding: 2px 2px; min-width: 150px; }
+.sp-switch i { position: relative; width: 38px; height: 16px; border-radius: 9px; background: #3a2616; border: 1px solid #7a5530; }
+.sp-switch i::after { content: ''; position: absolute; top: 1px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #d8c9a8; transition: transform 160ms; }
+.sp-switch[aria-checked="true"] i { background: #3d5f2a; }
+.sp-switch[aria-checked="true"] i::after { transform: translateX(21px); background: #f6efd8; }
+.sp-dock-strip { display: flex; align-items: center; gap: 10px; }
+.sp-gear { width: var(--sp-gear, 64px); height: var(--sp-gear, 64px); border-radius: 50%; border: 2px solid #7a5530; background: radial-gradient(circle at 35% 30%, #5a3b1c, #24150a); color: #f1e6cd; font-size: 34px; line-height: 1; display: grid; place-items: center; padding: 0; }
+.sp-gear svg { width: 62%; height: 62%; }
+.sp-gear-btn { background: #1a0f08d9; border: 1px solid #5a3b1c; color: inherit; font: inherit; padding: 6px 12px; border-radius: 14px; }
+.sp-gear-btn[aria-pressed="true"] { background: #f1e6cd; color: #1a0f08; }
+.sp-dock button:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; }
+
+/* WP-01 R1-U item 26: the host's Game settings pop-up */
+.sp-pop-layer { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; background: #0006; pointer-events: auto; }
+.sp-pop { width: min(460px, calc(100vw - 32px)); box-sizing: border-box; padding: 18px 22px; border-radius: 6px; border: 1px solid var(--sp-rule); background: linear-gradient(160deg, var(--sp-paper), var(--sp-paper2)); color: var(--sp-ink); font: 17px/1.4 'IM Fell English', Georgia, serif; box-shadow: 0 10px 40px #000a; }
+.sp-pop h2 { margin: 0 0 8px; font: 700 26px 'Grenze Gotisch', Georgia, serif; }
+.sp-pop label { display: block; margin: 8px 0; }
+.sp-pop select, .sp-pop input[type="range"] { width: 100%; box-sizing: border-box; }
+.sp-pop .sp-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+.sp-pop button { font: 17px 'IM Fell English', Georgia, serif; padding: 8px 14px; border-radius: 3px; border: 1px solid var(--sp-rule); background: #fbf5e6; color: var(--sp-ink); }
+.sp-pop button.primary { background: #cfe6b4; border-color: var(--sp-green); }
+
+/* WP-01 R1-U item 14: your five picks fly to the middle */
+.sp-throw { position: absolute; left: 0; top: 0; z-index: 8; pointer-events: none; padding: 5px 12px; border-radius: 3px; background: linear-gradient(160deg, var(--sp-paper), var(--sp-paper2)); border: 1px solid var(--sp-rule); color: var(--sp-ink); font: 15px 'IM Fell English', Georgia, serif; white-space: nowrap; box-shadow: 0 3px 10px #0008; will-change: transform, opacity; }
+
+/* WP-01 R1-U items 16, 21: the ante row on the ante-up paper; item 20: the next-round strip */
+.sp-ante-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sp-ante-row input[type="number"] { width: 90px; font: inherit; padding: 4px 6px; }
+.sp-nextround { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 6; display: flex; gap: 10px; align-items: center; pointer-events: auto; padding: 8px 14px; border-radius: 10px; background: #1a0f08e6; color: #f1e6cd; font: 17px 'IM Fell English', Georgia, serif; }
+.sp-nextround button { font: inherit; padding: 6px 14px; border-radius: 4px; border: 1px solid var(--sp-rule); background: #fbf5e6; color: #2a1a0c; }
+.sp-nextround button[aria-pressed="true"] { background: #cfe6b4; border-color: var(--sp-green); }
+
+.sp-paper button.sp-choice { background: #efe6cf; }
+
+/* WP-02 82/83: Ante up, Spectate and Fold, three equal big buttons */
+.sp-choices { gap: 10px; }
+.sp-paper button.sp-choice-big { flex: 1 1 0; min-height: 52px; font-size: 19px; }
+.sp-ante-default { margin: 10px 0 0; font-style: italic; }
+
+/* WP-02: the pedestal tooltip */
+.sp-pedtip { position: absolute; z-index: 6; width: 240px; padding: 8px 12px; border-radius: 10px; background: #1a0f08ee; color: #f1e6cd; font: 14px/1.3 'IM Fell English', Georgia, serif; pointer-events: none; box-shadow: 0 4px 14px #0008; display: flex; flex-direction: column; gap: 3px; }
+.sp-pedtip[hidden] { display: none; }
+.sp-pedtip strong { font-family: 'Grenze Gotisch', Georgia, serif; font-size: 16px; color: #ffd98a; }
+.sp-pedtip em { color: #c9b995; font-size: 13px; }
+
+/* WP-02 wave 2b row 12: Valheim item icons in the stat rows */
+.sp-ico { flex: none; width: 28px; height: 28px; margin-right: 8px; background-repeat: no-repeat; opacity: .95; filter: sepia(.15); }
+.sp-row-stat, .sp-card-row { align-items: center; }
+
+/* pass 3: the ante step between hands: a bar under the ribbon, not a paper; the table plays on beneath it */
+.sp-ante-step { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); width: min(560px, 92vw); z-index: 40; padding: 12px 16px 10px; border-radius: 6px; background: rgba(244, 233, 208, 0.96); color: #2a1a0e; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55); border: 1px solid rgba(90, 58, 28, 0.6); }
+.sp-ante-step .sp-ante-step-title { margin: 0 0 8px; font-weight: 600; }
+.sp-ante-step .sp-choices { display: flex; gap: 10px; }
+.sp-ante-step button.sp-choice-big { flex: 1 1 0; min-height: 48px; font: inherit; font-size: 18px; cursor: pointer; border: 1px solid #5a3a1c; background: #f7efdc; color: #2a1a0e; border-radius: 4px; }
+.sp-ante-step button.sp-choice-big[data-choice="ante"] { background: #5a2d12; color: #f7efdc; }
+.sp-ante-step button.sp-choice-big[aria-pressed="true"] { outline: 3px solid #d89a2a; }
+.sp-ante-step .sp-ante-default { margin: 8px 0 0; font-style: italic; font-size: 14px; }
+
+/* ===== WP-03 lane C ===== */
+/* I-7: [hidden] always wins, whatever display a component sets */
+[hidden] { display: none !important; }
+/* I-15: the page never scrolls (a control scrolled into view used to move the whole scene up) */
+html, body { overflow: hidden; height: 100%; overscroll-behavior: none; }
+/* I-15: the card never grows taller than the screen */
+.sp-card { max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px); }
+/* I-20: the table code in a plain, readable face (said aloud: F-X-U-9-N-Z) */
+.sp-code b { font: 700 32px/1.1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: 8px; font-variant-ligatures: none; }
+.sp-pick-me-sheet { font: 17px 'IM Fell English', Georgia, serif; }
+.sp-row-stat.sp-flicker { background: #ffe2a6; }
+.sp-row-stat.sp-land { animation: sp-land 260ms ease-out; }
+.sp-sheet-timer { margin: 4px 0 0; font-size: 15px; font-style: italic; color: var(--sp-accent); min-height: 0; }
+.sp-sheet-timer:empty { display: none; }
+
+/* WP-03 I-9: the ring pill, the "Hold to fold" tooltip and the fold fill (DOM over the canvas, above any arm) */
+.sp-ring-pill { position: absolute; z-index: 6; transform: translate(-50%, -50%); pointer-events: none; padding: 4px 16px; border-radius: 22px; background: #1a0f08e0; color: #ffe9b8; border: 1px solid #c8964a; font: 700 22px 'IM Fell English SC', 'IM Fell English', Georgia, serif; letter-spacing: .5px; white-space: nowrap; box-shadow: 0 2px 10px #000a; }
+.sp-ring-tip { position: absolute; z-index: 6; transform: translate(-50%, -100%); pointer-events: none; padding: 5px 12px; border-radius: 10px; background: #1a0f08ee; color: #f1e6cd; font: 16px 'IM Fell English', Georgia, serif; white-space: nowrap; box-shadow: 0 3px 10px #0009; }
+.sp-fold-fill { position: absolute; z-index: 6; pointer-events: none; }
+.sp-ff-track { fill: none; stroke: #00000066; stroke-width: 10; }
+.sp-ff-arc { fill: none; stroke: #ff6a3a; stroke-width: 10; stroke-linecap: round; filter: drop-shadow(0 0 6px #ff8a3acc); }
+.sp-vote-key { margin: 0 0 4px !important; font-size: 13px !important; }
+.sp-bar.sp-mine .sp-name { font-weight: 700; }
+.sp-bar::after { min-width: 2em; font-weight: 700; }
+.sp-hold-tip { position: fixed; z-index: 7; transform: translateX(-50%); pointer-events: none; padding: 6px 14px; border-radius: 12px; background: #1a0f08ee; color: #f1e6cd; border: 1px solid #7a5530; font: 700 18px 'IM Fell English', Georgia, serif; white-space: nowrap; box-shadow: 0 3px 12px #000a; }
+.sp-hold-tip.sp-bet { background: #5a2d12ee; color: #ffe9b8; border-color: #ffb347; }
+.sp-ante-chip { position: absolute; left: 14px; top: 12px; z-index: 5; pointer-events: none; padding: 5px 14px; border-radius: 14px; background: #1a0f08cc; color: #ffe9b8; font: 16px 'IM Fell English', Georgia, serif; border: 1px solid #5a3b1c; }
+/* the wheel's icon never takes the click itself: the button does (chalice mode treats a click on a bare <svg> as "not UI") */
+.sp-gear svg, .sp-gear path { pointer-events: none; }
+
+/* WP-04 C1: the tour's door step can join you */
+.vc-slip-join { align-self: flex-start; margin: 4px 0 8px; font: 700 17px 'Grenze Gotisch', Georgia, serif; padding: 6px 14px; border-radius: 4px; border: 1px solid #5a3a1c; background: #5a2d12; color: #f7efdc; cursor: pointer; }
+.vc-slip-join:disabled { background: #e6d9b8; color: #5a3a1c; cursor: default; opacity: .85; }
+
+/* Round 3 item 98 (lane C): the settings block, walnut, off the mat. Fix wave 3 item 6: ONE fixed spot, the screen's top
+   right corner (outside the table's footprint at every seat count: the star is centred and the corners are background),
+   sized with the window (everything in em of a vw-based size: about 16 % of the width at 1280, 17 % at 1440, never
+   under 14 px type), and hidden while the pick sheet or any other paper is open. */
+.sp-dock.sp-block { top: 14px; right: 14px; bottom: auto; left: auto; width: 12.6em; gap: 0; align-items: stretch; pointer-events: auto; font: clamp(14px, 1.3vw, 21px)/1.1 'IM Fell English', Georgia, serif; color: #f6ead0;
+  padding: .55em .7em .6em; border-radius: .55em; border: 2px solid #8a5d2e; box-shadow: 0 10px 28px #000b, inset 0 1px 0 #ffffff22, inset 0 0 0 4px #2a170b;
+  transform-origin: 100% 0%; background: repeating-linear-gradient(97deg, #ffffff06 0 3px, #0000 3px 11px), radial-gradient(120% 90% at 30% 10%, #6a4322, #3a2210 60%, #26150a); }
+.sp-dock.sp-block { transition: none; } /* place() sets the scale once; no animated rect to mis-measure */
+body.sp-paper-open .sp-dock.sp-block { visibility: hidden; }
+/* fix wave 3 item 6: where the table reaches the corner, the block drops its second lines (the names stay legible) */
+.sp-dock.sp-block.sp-block-compact .sp-switch-words small { display: none; }
+.sp-dock.sp-block.sp-block-compact .sp-switch { padding: .12em 2px; }
+/* fix wave 3 item 3: under an open pick sheet only the sheet's own Pick for me is live */
+body.sp-paper-open .sp-card .sp-pick-me { visibility: hidden; }
+.sp-pick-me-sheet[aria-busy="true"] { pointer-events: none; opacity: .7; }
+.sp-block-title { font: 700 1.3em 'Grenze Gotisch', Georgia, serif; letter-spacing: .04em; color: #f3d690; text-shadow: 0 2px 0 #000a; margin: 0 0 .2em 2px; }
+.sp-dock.sp-block .sp-dock-bars { background: none; border: 0; padding: 0; gap: .15em; }
+.sp-dock.sp-block .sp-switch { min-width: 0; width: 100%; padding: .22em 2px; gap: .5em; text-align: left; cursor: pointer; font-size: 1em; }
+.sp-dock.sp-block .sp-switch[hidden] { display: none; }
+.sp-switch-words { display: grid; gap: 1px; }
+.sp-switch-words b { font-weight: 400; }
+.sp-switch-words small { font-size: max(11px, .62em); line-height: 1.15; color: #e3cfa3; opacity: .88; }
+.sp-dock.sp-block .sp-switch i { flex: none; width: 2.5em; height: 1.15em; border-radius: .6em; background: linear-gradient(#1d1008, #3a2616); border: 2px solid #9a6a36; box-shadow: inset 0 2px 4px #000c; }
+.sp-dock.sp-block .sp-switch i::after { display: none; }
+.sp-dock.sp-block .sp-switch i em { position: absolute; top: .08em; left: .1em; width: .85em; height: .85em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6dc, #c9a76a 70%, #7a5530); box-shadow: 0 2px 3px #000b; transition: transform 200ms ease-out; }
+.sp-dock.sp-block .sp-switch[aria-checked="true"] i { background: linear-gradient(#2f4d22, #4a7a33); }
+.sp-dock.sp-block .sp-switch[aria-checked="true"] i em { transform: translateX(1.3em); }
+.sp-dock.sp-block .sp-switch:hover i { border-color: #e0b060; }
+/* fix wave 3 item 7: nothing glows through a paper: the showdown's floating numbers and the rim legend wait behind it */
+body.sp-paper-open .r2p-read, body.sp-paper-open .r2p-verdict, body.sp-paper-open .r2p-wash-legend, body.sp-paper-open .r2p-float, body.sp-paper-open .r2p-slip { visibility: hidden; }
+/* WP-08 item 106: the picks flying into the chalice; above papers, never in the way of clicks */
+.sp-fly { z-index: 30; font-size: 16px; min-width: 64px; text-align: center; }
+.sp-fly-blank { background: repeating-linear-gradient(0deg, var(--sp-paper) 0 7px, var(--sp-paper2) 7px 8px); }
+/* WP-08 item 114 (lane C part 5): the real cursor is never hidden over DOM menus, papers and controls */
+.sp-paper, .sp-paper *, .sp-pop-layer, .sp-pop-layer *, .b3-settle, .b3-settle *, .sp-card, .sp-card *, .sp-ribbon,
+.vc-howto-layer, .vc-howto-layer *, .vc-tour, .vc-tour *, .b3-board, .b3-board *, .sp-nextround, .sp-nextround * { cursor: default !important; }
+.sp-paper button, .sp-pop-layer button, .b3-settle button, .sp-card button, .vc-tour button, .sp-paper select, .sp-pop-layer select,
+.sp-paper input, .sp-pop-layer input, .sp-paper label, .sp-pop-layer label, .b3-board button, .sp-nextround button, [role="button"], [role="switch"], a[href] { cursor: pointer !important; }
+.sp-paper input[type="text"], .sp-paper input[type="number"], .sp-pop-layer input[type="number"], .sp-paper textarea { cursor: text !important; }
+.sp-cursor { display: none !important; }
+/* WP-08 item 114 (lane C part 5): over every DOM menu, paper, dialog and control the real pointer shows, even while the
+   gauntlet or the spark is the pointer on the table and while the spark is in the chalice. These beat
+   kit/gauntlet/cursor.css's `#desk * { cursor: none !important }` and `body[data-chalice] *` (an id plus more elements). */
+html body.mode-desk #desk :is(.sp-paper, .sp-pop-layer, .sp-pop, .b3-settle, .b3-board, .sp-card, .vc-howto-layer, .vc-tour, .sp-nextround, .sp-ribbon, .sp-joinbar, .sp-ante-step),
+html body.mode-desk #desk :is(.sp-paper, .sp-pop-layer, .sp-pop, .b3-settle, .b3-board, .sp-card, .vc-howto-layer, .vc-tour, .sp-nextround, .sp-joinbar, .sp-ante-step) * { cursor: default !important; }
+html body.mode-desk #desk :is(button, select, a[href], label, summary, [role="button"], [role="switch"], [role="slider"], input[type="checkbox"], input[type="radio"], input[type="range"], input[type="file"]) { cursor: pointer !important; }
+html body.mode-desk #desk :is(input[type="text"], input[type="search"], input[type="number"], input:not([type]), textarea) { cursor: text !important; }
+/* WP-08: the host's game settings dialogue (opened from the wooden box) sits above the show's figures */
+.sp-pop-layer { z-index: 64; }
+.sp-pop-layer.sp-pop-top { position: fixed; z-index: 80; font: 16px 'IM Fell English', Georgia, serif; }
+html body .sp-pop-layer.sp-pop-top, html body .sp-pop-layer.sp-pop-top * { cursor: default !important; }
+html body .sp-pop-layer.sp-pop-top :is(button, select, label, input[type="range"]) { cursor: pointer !important; }
+html body .sp-pop-layer.sp-pop-top input[type="number"] { cursor: text !important; }
+
+/* WP-09 item 116: after the boot screen burns away, the menus deal in like cards */
+/* (the card keeps its own raise transform: it is not dealt) */
+.sp-booting .sp-paper, .sp-booting .sp-ribbon { opacity: 0 !important; animation: none !important; }
+.sp-boot-in .sp-paper, .sp-boot-in .sp-ribbon { animation: sp-boot-deal 760ms cubic-bezier(.18,1.25,.35,1) both; }
+@keyframes sp-boot-deal { 0% { opacity: 0; transform: translateY(46vh) rotate(-9deg) scale(.86); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sp-boot-in .sp-paper, .sp-boot-in .sp-ribbon { animation: none; } }

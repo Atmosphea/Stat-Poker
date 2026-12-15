@@ -1,0 +1,8 @@
+/* Lane Z: the failure-state papers (client/lanes/z.js), on the kit's paper slip (.vc-paper-slip).
+   Centred with margins, not a transform (B1's .sp-paper entry animation ends at transform: none). */
+.sp-paper.z-paper { position: fixed; left: 0; right: 0; margin: 0 auto; z-index: 60; width: min(28em, calc(100% - 2em)); padding: 0.9em 1.4em; pointer-events: auto; }
+.z-paper .z-title { margin: 0 0 0.3em; font-size: 1.25em; }
+.z-paper .z-text { margin: 0 0 0.6em; }
+.sp-paper.z-lost { top: 1.2em; }
+.sp-paper.z-broke { top: 38%; z-index: 80; }
+.z-broke .z-reload { font: inherit; padding: 0.35em 1.2em; cursor: pointer; }

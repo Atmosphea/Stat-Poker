@@ -1,0 +1,5 @@
+# Terraria adapter
+Decrypts the `.plr` (AES-128-CBC "Rijndael", key and IV both the UTF-16LE bytes of `h3y_gUyZ`, PKCS7) then reads the player binary: release (int32, must be 230 or later, else "a save from an older Terraria"), 20-byte `relogic` file header, name, difficulty, play time (int64 ticks of 100 ns), 6 appearance bytes, life/mana (current and max), extra-accessory flag and 11 permanent-upgrade flags.
+- Stats: play time (hours), max life, max mana, extra accessory, 11 upgrade flags and the upgrade count (16 in all).
+- **Not read (layout past the appearance block not confirmed without a real file):** angler quests finished, golf score, research count. They sit after the inventory, banks, buffs and spawn points, whose item layout changed between 1.4 releases. The brief asked for them; they stay out until a real `.plr` confirms the offsets. The body layout I read is from memory of the community file-format notes: if a real file fails with "does not have the layout this reader expects", the appearance skip is the first suspect.
+- Kill counts live in the world file, not here.
